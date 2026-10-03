@@ -7,13 +7,20 @@
 - SQLite storage backend (`mattn/go-sqlite3`)
 - Embedded SQL migrations (`golang-migrate` + `iofs`)
 - DynamoDB-style target routing (`X-Amz-Target`)
-- Implemented operations:
-  - `CreateTable`, `DescribeTable`, `ListTables`, `DeleteTable`
-  - `PutItem`, `GetItem`, `DeleteItem`, `UpdateItem`
-  - `Query`, `Scan`
-  - `BatchGetItem`, `BatchWriteItem`
+- Registered DynamoDB API operations (handler registration does not imply full AWS parity):
+  - Tables: `CreateTable`, `DescribeTable`, `ListTables`, `DeleteTable`, `UpdateTable`, `DescribeLimits`, `DescribeEndpoints`
+  - Items and queries: `PutItem`, `GetItem`, `DeleteItem`, `UpdateItem`, `Query`, `Scan`
+  - Batch and transactions: `BatchGetItem`, `BatchWriteItem`, `TransactGetItems`, `TransactWriteItems`
+  - TTL: `UpdateTimeToLive`, `DescribeTimeToLive`
+  - Backups and point-in-time recovery: `CreateBackup`, `DescribeBackup`, `ListBackups`, `DeleteBackup`, `RestoreTableFromBackup`, `UpdateContinuousBackups`, `DescribeContinuousBackups`, `RestoreTableToPointInTime`
+  - PartiQL: `ExecuteStatement`, `BatchExecuteStatement`, `ExecuteTransaction`
+  - Streams: `ListStreams`, `DescribeStream`, `GetShardIterator`, `GetRecords`
+  - Tags: `TagResource`, `UntagResource`, `ListTagsOfResource`
+  - Resource policies: `PutResourcePolicy`, `GetResourcePolicy`, `DeleteResourcePolicy`
 - SigV4 authentication middleware
 - Lua-based request authorization
+
+This is a local DynamoDB-compatible implementation, not a complete AWS DynamoDB replacement. Registered handlers may support only a subset of AWS behavior. APIs not currently registered include global-table management, import/export, Kinesis data-stream destinations, and contributor insights. See the conformance tests and `internal/httpapi/testdata/conformance_known_differences.json` for compatibility coverage and known differences.
 
 ## Run
 
